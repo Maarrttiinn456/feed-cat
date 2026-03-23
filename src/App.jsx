@@ -12,19 +12,21 @@ export default function App() {
   const { settings } = useSettings()
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--color-background)] w-full">
-      <Header catName={settings.catName} onOpenSettings={() => setSettingsOpen(true)} />
+    <div className="min-h-dvh bg-[var(--color-background)] flex justify-center">
+      <div className="w-full max-w-[600px] min-h-dvh flex flex-col">
+        <Header catName={settings.catName} onOpenSettings={() => setSettingsOpen(true)} />
 
-      <main className="flex-1 overflow-y-auto">
-        {activeTab === 'feeding' && <FeedingScreen />}
-        {activeTab === 'stats' && <StatsScreen onOpenSettings={() => setSettingsOpen(true)} />}
-      </main>
+        <main className="flex-1 overflow-y-auto">
+          {activeTab === 'feeding' && <FeedingScreen />}
+          {activeTab === 'stats' && <StatsScreen onOpenSettings={() => setSettingsOpen(true)} />}
+        </main>
 
-      <BottomNav activeTab={activeTab} onChange={setActiveTab} />
+        <BottomNav activeTab={activeTab} onChange={setActiveTab} />
 
-      {settingsOpen && (
-        <SettingsModal settings={settings} onClose={() => setSettingsOpen(false)} />
-      )}
+        {settingsOpen && (
+          <SettingsModal settings={settings} onClose={() => setSettingsOpen(false)} />
+        )}
+      </div>
     </div>
   )
 }
